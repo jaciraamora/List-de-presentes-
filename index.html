@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teste Firebase - Lista da Charme</title>
+</head>
+<body>
+  <h1>🎁 Lista de Presentes da Charme</h1>
+  <p id="status">A conectar ao Firebase...</p>
+
+  <script type="module">
+    // Importar os SDKs do Firebase
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+    import { getDatabase, ref, get, child } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-database.js";
+
+    // Configuração do Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyCWJzfI7ZyC56IWSN0CGf8N9etxVb0HPq0",
+      authDomain: "lista-de-presentes-da.firebaseapp.com",
+      databaseURL: "https://lista-de-presentes-da-default-rtdb.firebaseio.com/",
+      projectId: "lista-de-presentes-da",
+      storageBucket: "lista-de-presentes-da.firebasestorage.app",
+      messagingSenderId: "884088309111",
+      appId: "1:884088309111:web:14004f508ccccb563f8d72"
+    };
+
+    // Inicializa o Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // Tenta ler os dados de teste
+    const dbRef = ref(db);
+    get(child(dbRef, "presentes")).then((snapshot) => {
+      if (snapshot.exists()) {
+        document.getElementById("status").textContent = "✅ Conectado com sucesso! Presentes encontrados!";
+        console.log(snapshot.val());
+      } else {
+        document.getElementById("status").textContent = "⚠️ Conectado, mas não há dados no banco ainda.";
+      }
+    }).catch((error) => {
+      document.getElementById("status").textContent = "❌ Erro ao conectar: " + error;
+    });
+  </script>
+</body>
+</html>
